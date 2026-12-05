@@ -24,7 +24,16 @@ npm run build:ui   # production build into dist-ui/
 npm run preview    # serve the production build locally
 ```
 
-Open the printed URL (default http://localhost:4173). The app is offline-first:
+Open the printed URL (default http://localhost:4173).
+
+> **Preview lock:** Vite refuses to start a second preview for the same project
+> while one is already running ("Found another Vite preview process ... Pass
+> --bypass-lock to bypass this check"). If you see that error, either stop the
+> other preview or run `npx vite preview --bypass-lock` (or `npm run preview -- --bypass-lock`).
+> Ports 4173+ may also be taken; Vite will fall back to the next free port and
+> print the actual URL.
+
+The app is offline-first:
 it ships a service worker and manifest, so once loaded it works without network.
 
 ## Test
