@@ -12,3 +12,14 @@ h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
 .card h2 { font-size: 1rem; margin: 0 0 0.3rem; }
 .meta { color: #9aa0ab; font-size: 0.8rem; }
 .tag { display: inline-block; background: #262b36; border-radius: 4px; padding: 0.1rem 0.4rem; margin-right: 0.3rem; font-size: 0.75rem; }
+.topbar { margin: 0.5rem 0; }
+.topbar button, .edit-btn { background: #2a6df4; color: #fff; border: none; border-radius: 6px; padding: 0.4rem 0.8rem; cursor: pointer; }
+.edit-btn { background: #262b36; color: #e8e8ea; border: 1px solid #2a2e38; margin-top: 0.4rem; }
+.card-form { background: #1a1d24; border: 1px solid #2a2e38; border-radius: 10px; padding: 1rem; display: grid; gap: 0.6rem; margin-bottom: 1rem; }
+.card-form label { display: grid; gap: 0.25rem; font-size: 0.85rem; color: #c6cad2; }
+.card-form input, .card-form textarea, .card-form select { background: #0f1115; color: #e8e8ea; border: 1px solid #2a2e38; border-radius: 6px; padding: 0.4rem; font: inherit; }
+.form-errors { color: #ff8a8a; font-size: 0.85rem; }
+.form-error { margin: 0.15rem 0; }
+.form-actions { display: flex; gap: 0.5rem; }
+.form-actions button { background: #2a6df4; color: #fff; border: none; border-radius: 6px; padding: 0.45rem 1rem; cursor: pointer; }
+.form-actions button[type=button] { background: #262b36; color: #e8e8ea; border: 1px solid #2a2e38; }

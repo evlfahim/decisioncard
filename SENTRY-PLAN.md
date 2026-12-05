@@ -30,7 +30,7 @@ Obsidian plugin: keep src/core pure TypeScript (model, validation, storage adapt
 - [x] 2. Define the DecisionCard type and validation in src/core; add unit tests for required fields and expiry parsing
 - [x] 3. Implement local storage adapter (localStorage/IndexedDB) with JSON export/import; add tests for round-trip
 - [x] 4. Build the card list/dashboard with filters for owner, status, tag, and expiry; add a smoke test
-- [ ] 5. Add create/edit form for choice, evidence, owner, status, and expiry; verify validation errors
+- [x] 5. Add create/edit form for choice, evidence, owner, status, and expiry; verify validation errors
 - [ ] 6. Implement one-click copy formatter (Markdown and plain text); add tests for output shape
 - [ ] 7. Add stale/overdue highlighting and a summary count; verify with fixture cards
 - [ ] 8. Add search across title, rationale, evidence, and owner; verify with fixture data

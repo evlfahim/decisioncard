@@ -1,11 +1,12 @@
 import { LocalStorageAdapter } from '../core/storage';
 import { filterCards, summarizeCards, uniqueOwners, uniqueTags } from '../core/filter';
 import { CARD_STATUSES, isExpired, type DecisionCard } from '../core/card';
+import { buildForm } from './form';
 
 const adapter = new LocalStorageAdapter(localStorage);
 const app = document.getElementById('app')!;
 
-const state = { owner: '', status: 'all', tag: '', expiry: 'all' };
+const state = { owner: '', status: 'all', tag: '', expiry: 'all', editingId: null as string | null };
 
 async function render() {
   const cards = await adapter.list();
@@ -16,6 +17,25 @@ async function render() {
 
   app.innerHTML = '';
   const h = document.createElement('h1'); h.textContent = 'DecisionCard'; app.appendChild(h);
+
+  const top = document.createElement('div'); top.className = 'topbar';
+  const newBtn = document.createElement('button'); newBtn.textContent = '+ New card';
+  newBtn.addEventListener('click', () => { state.editingId = 'new'; render(); });
+  top.appendChild(newBtn); app.appendChild(top);
+
+  if (state.editingId) {
+    const editing = state.editingId === 'new' ? undefined : cards.find((c) => c.id === state.editingId);
+    app.appendChild(buildForm({
+      card: editing,
+      onSubmit: async (r) => {
+        if (!r.ok || !r.card) return;
+        await adapter.put(r.card);
+        state.editingId = null;
+        render();
+      },
+      onCancel: () => { state.editingId = null; render(); },
+    }));
+  }
 
   const summaryEl = document.createElement('div'); summaryEl.className = 'summary';
   for (const [label, val] of [['Total', summary.total], ['Active', summary.active], ['Expired', summary.expired], ['No expiry', summary.noExpiry]] as const) {
@@ -52,6 +72,9 @@ function renderCard(c: DecisionCard): HTMLElement {
   const tags = document.createElement('div');
   for (const t of c.tags) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tags.appendChild(s); }
   el.appendChild(tags);
+  const edit = document.createElement('button'); edit.className = 'edit-btn'; edit.textContent = 'Edit';
+  edit.addEventListener('click', () => { state.editingId = c.id; render(); });
+  el.appendChild(edit);
   return el;
 }
 
