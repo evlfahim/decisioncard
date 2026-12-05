@@ -64,3 +64,19 @@ export function summarizeStale(cards: DecisionCard[], today: string = new Date()
   }
   return { stale, expiringSoon, overdue };
 }
+
+/** Search across title, rationale, evidence (value/label/kind), and owner. Case-insensitive substring. */
+export function searchCards(cards: DecisionCard[], query: string): DecisionCard[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return cards;
+  return cards.filter((c) => {
+    if (c.title.toLowerCase().includes(q)) return true;
+    if (c.rationale.toLowerCase().includes(q)) return true;
+    if (c.owner.toLowerCase().includes(q)) return true;
+    return c.evidence.some((e) =>
+      e.value.toLowerCase().includes(q) ||
+      (e.label ?? '').toLowerCase().includes(q) ||
+      e.kind.toLowerCase().includes(q)
+    );
+  });
+}

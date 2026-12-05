@@ -1,5 +1,5 @@
 import { LocalStorageAdapter } from '../core/storage';
-import { filterCards, summarizeCards, summarizeStale, uniqueOwners, uniqueTags } from '../core/filter';
+import { filterCards, searchCards, summarizeCards, summarizeStale, uniqueOwners, uniqueTags } from '../core/filter';
 import { CARD_STATUSES, isExpired, isStale, isExpiringSoon, daysUntilExpiry, type DecisionCard } from '../core/card';
 import { formatCardMarkdown, formatCardPlain } from '../core/copy';
 import { buildForm } from './form';
@@ -7,7 +7,7 @@ import { buildForm } from './form';
 const adapter = new LocalStorageAdapter(localStorage);
 const app = document.getElementById('app')!;
 
-const state = { owner: '', status: 'all', tag: '', expiry: 'all', editingId: null as string | null };
+const state = { owner: '', status: 'all', tag: '', expiry: 'all', search: '', focusSearch: false, editingId: null as string | null };
 
 async function copyText(text: string, btn: HTMLButtonElement, label: string) {
   try {
@@ -22,7 +22,7 @@ async function copyText(text: string, btn: HTMLButtonElement, label: string) {
 
 async function render() {
   const cards = await adapter.list();
-  const filtered = filterCards(cards, { owner: state.owner || undefined, status: state.status as any, tag: state.tag || undefined, expiry: state.expiry as any });
+  const filtered = searchCards(filterCards(cards, { owner: state.owner || undefined, status: state.status as any, tag: state.tag || undefined, expiry: state.expiry as any }), state.search);
   const summary = summarizeCards(cards);
   const stale = summarizeStale(cards);
   const owners = uniqueOwners(cards);
@@ -58,6 +58,9 @@ async function render() {
   app.appendChild(summaryEl);
 
   const filters = document.createElement('div'); filters.className = 'filters';
+  const search = document.createElement('input'); search.type = 'search'; search.placeholder = 'Search title, rationale, evidence, owner…'; search.value = state.search; search.className = 'search-box';
+  search.addEventListener('input', () => { state.search = search.value; state.focusSearch = true; render(); });
+  filters.appendChild(search);
   const mkSelect = (label: string, options: string[], value: string, key: keyof typeof state) => {
     const wrap = document.createElement('label'); wrap.textContent = label + ' ';
     const sel = document.createElement('select');
@@ -72,6 +75,7 @@ async function render() {
   app.appendChild(filters);
 
   for (const c of filtered) app.appendChild(renderCard(c));
+  if (state.focusSearch) { state.focusSearch = false; const si = app.querySelector<HTMLInputElement>('.search-box'); if (si) { si.focus(); si.setSelectionRange(si.value.length, si.value.length); } }
 }
 
 function badge(text: string, kind: string): HTMLElement {
