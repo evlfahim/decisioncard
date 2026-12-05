@@ -3,6 +3,7 @@ import { filterCards, searchCards, summarizeCards, summarizeStale, uniqueOwners,
 import { CARD_STATUSES, isExpired, isStale, isExpiringSoon, daysUntilExpiry, type DecisionCard } from '../core/card';
 import { formatCardMarkdown, formatCardPlain } from '../core/copy';
 import { buildForm } from './form';
+import { exportJSON, importJSON, seedCards } from '../core/index';
 
 const adapter = new LocalStorageAdapter(localStorage);
 const app = document.getElementById('app')!;
@@ -34,7 +35,36 @@ async function render() {
   const top = document.createElement('div'); top.className = 'topbar';
   const newBtn = document.createElement('button'); newBtn.textContent = '+ New card';
   newBtn.addEventListener('click', () => { state.editingId = 'new'; render(); });
-  top.appendChild(newBtn); app.appendChild(top);
+  top.appendChild(newBtn);
+  const exportBtn = document.createElement('button'); exportBtn.textContent = 'Export JSON';
+  exportBtn.addEventListener('click', async () => {
+    const raw = await exportJSON(adapter);
+    const blob = new Blob([raw], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'decisioncard-export.json'; a.click();
+    URL.revokeObjectURL(url);
+  });
+  top.appendChild(exportBtn);
+  const importBtn = document.createElement('button'); importBtn.textContent = 'Import JSON';
+  const fileInput = document.createElement('input'); fileInput.type = 'file'; fileInput.accept = 'application/json,.json'; fileInput.style.display = 'none';
+  importBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', async () => {
+    const f = fileInput.files?.[0]; if (!f) return;
+    try {
+      const n = await importJSON(adapter, await f.text(), 'merge');
+      alert(`Imported ${n} card(s).`);
+    } catch (e: any) { alert('Import failed: ' + e.message); }
+    fileInput.value = '';
+    render();
+  });
+  top.appendChild(importBtn); top.appendChild(fileInput);
+  const seedBtn = document.createElement('button'); seedBtn.textContent = 'Load sample data';
+  seedBtn.addEventListener('click', async () => {
+    for (const c of seedCards()) await adapter.put(c);
+    render();
+  });
+  top.appendChild(seedBtn);
+  app.appendChild(top);
 
   if (state.editingId) {
     const editing = state.editingId === 'new' ? undefined : cards.find((c) => c.id === state.editingId);
