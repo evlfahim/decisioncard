@@ -141,4 +141,33 @@ function renderCard(c: DecisionCard): HTMLElement {
   return el;
 }
 
+function isEditableTarget(t: EventTarget | null): boolean {
+  const el = t as HTMLElement | null;
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
+document.addEventListener('keydown', (e) => {
+  const target = e.target as HTMLElement | null;
+  const inForm = !!state.editingId;
+  if (e.key === 'Escape') {
+    if (inForm) { state.editingId = null; render(); }
+    else if (target && target.classList?.contains('search-box')) { state.search = ''; render(); }
+    else if (target && isEditableTarget(target)) { target.blur(); }
+    return;
+  }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === '/' && !inForm) {
+    e.preventDefault();
+    const si = app.querySelector<HTMLInputElement>('.search-box');
+    if (si) { si.focus(); si.setSelectionRange(si.value.length, si.value.length); }
+    return;
+  }
+  if (e.key === 'n' && !isEditableTarget(target) && !inForm) {
+    e.preventDefault();
+    state.editingId = 'new'; render();
+  }
+});
+
 render();
