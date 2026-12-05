@@ -1,6 +1,6 @@
 import { LocalStorageAdapter } from '../core/storage';
-import { filterCards, summarizeCards, uniqueOwners, uniqueTags } from '../core/filter';
-import { CARD_STATUSES, isExpired, type DecisionCard } from '../core/card';
+import { filterCards, summarizeCards, summarizeStale, uniqueOwners, uniqueTags } from '../core/filter';
+import { CARD_STATUSES, isExpired, isStale, isExpiringSoon, daysUntilExpiry, type DecisionCard } from '../core/card';
 import { formatCardMarkdown, formatCardPlain } from '../core/copy';
 import { buildForm } from './form';
 
@@ -24,6 +24,7 @@ async function render() {
   const cards = await adapter.list();
   const filtered = filterCards(cards, { owner: state.owner || undefined, status: state.status as any, tag: state.tag || undefined, expiry: state.expiry as any });
   const summary = summarizeCards(cards);
+  const stale = summarizeStale(cards);
   const owners = uniqueOwners(cards);
   const tags = uniqueTags(cards);
 
@@ -50,7 +51,7 @@ async function render() {
   }
 
   const summaryEl = document.createElement('div'); summaryEl.className = 'summary';
-  for (const [label, val] of [['Total', summary.total], ['Active', summary.active], ['Expired', summary.expired], ['No expiry', summary.noExpiry]] as const) {
+  for (const [label, val] of [['Total', summary.total], ['Active', summary.active], ['Expired', summary.expired], ['Stale', stale.stale], ['Expiring ≤7d', stale.expiringSoon], ['Overdue', stale.overdue], ['No expiry', summary.noExpiry]] as const) {
     const d = document.createElement('div'); d.className = 'stat';
     d.innerHTML = `<b>${val}</b><span>${label}</span>`; summaryEl.appendChild(d);
   }
@@ -73,14 +74,24 @@ async function render() {
   for (const c of filtered) app.appendChild(renderCard(c));
 }
 
+function badge(text: string, kind: string): HTMLElement {
+  const b = document.createElement('span'); b.className = 'badge ' + kind; b.textContent = text; return b;
+}
+
 function renderCard(c: DecisionCard): HTMLElement {
   const el = document.createElement('article');
-  el.className = 'card' + (isExpired(c) ? ' expired' : '');
+  el.className = 'card' + (isExpired(c) ? ' expired' : '') + (isExpiringSoon(c) ? ' expiring-soon' : '');
   const title = document.createElement('h2'); title.textContent = c.title; el.appendChild(title);
   const choice = document.createElement('p'); choice.textContent = 'Choice: ' + c.choice; el.appendChild(choice);
   const meta = document.createElement('div'); meta.className = 'meta';
   meta.textContent = `${c.owner} · ${c.status} · created ${c.createdAt}${c.expiresAt ? ' · expires ' + c.expiresAt : ''}`;
   el.appendChild(meta);
+  const badges = document.createElement('div'); badges.className = 'badges';
+  const d = daysUntilExpiry(c);
+  if (isStale(c)) badges.appendChild(badge('STALE', 'stale'));
+  else if (isExpiringSoon(c)) badges.appendChild(badge(`EXPIRES IN ${d}d`, 'soon'));
+  else if (d !== null && d < 0) badges.appendChild(badge('OVERDUE', 'overdue'));
+  if (badges.childNodes.length) el.appendChild(badges);
   const tags = document.createElement('div');
   for (const t of c.tags) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tags.appendChild(s); }
   el.appendChild(tags);

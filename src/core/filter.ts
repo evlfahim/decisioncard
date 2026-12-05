@@ -1,4 +1,4 @@
-import { DecisionCard, CardStatus, isExpired } from './card';
+import { DecisionCard, CardStatus, isExpired, daysUntilExpiry } from './card';
 
 export interface CardFilters {
   owner?: string;
@@ -50,4 +50,17 @@ export function uniqueOwners(cards: DecisionCard[]): string[] {
 
 export function uniqueTags(cards: DecisionCard[]): string[] {
   return [...new Set(cards.flatMap((c) => c.tags))].sort();
+}
+
+export function summarizeStale(cards: DecisionCard[], today: string = new Date().toISOString().slice(0, 10)) {
+  let stale = 0, expiringSoon = 0, overdue = 0;
+  for (const c of cards) {
+    if (c.expiresAt === null) continue;
+    if (isExpired(c, today)) { overdue++; if (c.status === 'active') stale++; }
+    else {
+      const d = daysUntilExpiry(c, today);
+      if (d !== null && d <= 7) expiringSoon++;
+    }
+  }
+  return { stale, expiringSoon, overdue };
 }

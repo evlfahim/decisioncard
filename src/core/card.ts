@@ -107,3 +107,16 @@ export function isExpired(card: Pick<DecisionCard, 'expiresAt'>, today: string =
 export function isStale(card: Pick<DecisionCard, 'expiresAt' | 'status'>, today: string = new Date().toISOString().slice(0, 10)): boolean {
   return card.status === 'active' && isExpired(card, today);
 }
+
+/** Whole days until expiry (negative if past). Null if no expiry. */
+export function daysUntilExpiry(card: Pick<DecisionCard, 'expiresAt'>, today: string = new Date().toISOString().slice(0, 10)): number | null {
+  if (card.expiresAt === null) return null;
+  const ms = new Date(card.expiresAt + 'T00:00:00Z').getTime() - new Date(today + 'T00:00:00Z').getTime();
+  return Math.round(ms / 86400000);
+}
+
+/** Expiring within `days` days (and not yet expired). */
+export function isExpiringSoon(card: Pick<DecisionCard, 'expiresAt'>, days: number = 7, today: string = new Date().toISOString().slice(0, 10)): boolean {
+  const d = daysUntilExpiry(card, today);
+  return d !== null && d >= 0 && d <= days;
+}

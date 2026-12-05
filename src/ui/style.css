@@ -24,3 +24,9 @@ h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
 .form-actions button { background: #2a6df4; color: #fff; border: none; border-radius: 6px; padding: 0.45rem 1rem; cursor: pointer; }
 .form-actions button[type=button] { background: #262b36; color: #e8e8ea; border: 1px solid #2a2e38; }
 .copy-btn { margin-left: 0.4rem; }
+.card.expiring-soon { border-left: 4px solid #4aa3e0; }
+.badges { display: flex; gap: 0.4rem; margin: 0.4rem 0; }
+.badge { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.15rem 0.45rem; border-radius: 4px; }
+.badge.stale { background: #4a2a2a; color: #ff9a9a; border: 1px solid #7a3a3a; }
+.badge.soon { background: #24344a; color: #8ec5ff; border: 1px solid #2f4a6a; }
+.badge.overdue { background: #3a2f1a; color: #e0a03a; border: 1px solid #5a4a2a; }
