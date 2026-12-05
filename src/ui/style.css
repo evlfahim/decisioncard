@@ -31,3 +31,26 @@ h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
 .badge.soon { background: #24344a; color: #8ec5ff; border: 1px solid #2f4a6a; }
 .badge.overdue { background: #3a2f1a; color: #e0a03a; border: 1px solid #5a4a2a; }
 .search-box { flex: 1 1 220px; padding: 8px 10px; border: 1px solid var(--border, #ddd); border-radius: 6px; font-size: 14px; }
+
+/* responsive + offline-first polish */
+@media (max-width: 720px) {
+  main { padding: 0.75rem; }
+  h1 { font-size: 1.25rem; }
+  .summary { gap: 0.4rem; }
+  .stat { flex: 1 1 30%; padding: 0.4rem 0.5rem; }
+  .stat b { font-size: 1.1rem; }
+  .filters { flex-direction: column; align-items: stretch; }
+  .filters label { display: flex; gap: 0.5rem; align-items: center; }
+  .filters select { flex: 1; }
+  .topbar { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .topbar button { flex: 1 1 auto; }
+  .card-form { grid-template-columns: 1fr; }
+  .card h2 { font-size: 0.95rem; }
+}
+@media (min-width: 721px) {
+  .card-form { grid-template-columns: 1fr 1fr; }
+  .card-form > :nth-child(odd) { grid-column: auto; }
+}
+.card-form input, .card-form textarea, .card-form select { width: 100%; box-sizing: border-box; }
+.copy-btn, .edit-btn { margin: 0.2rem 0.2rem 0 0; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #4aa3e0; outline-offset: 1px; }

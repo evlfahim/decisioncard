@@ -35,7 +35,7 @@ Obsidian plugin: keep src/core pure TypeScript (model, validation, storage adapt
 - [x] 7. Add stale/overdue highlighting and a summary count; verify with fixture cards
 - [x] 8. Add search across title, rationale, evidence, and owner; verify with fixture data
 - [x] 9. Add JSON import/export and a sample seed dataset; verify export/import round-trip
-- [ ] 10. Make the UI offline-first and responsive; verify the app loads from a local build
+- [x] 10. Make the UI offline-first and responsive; verify the app loads from a local build
 - [ ] 11. Split UI from core: ensure src/core has no DOM or Obsidian imports; add an import-boundary test
 - [ ] 12. Write the Obsidian plugin adapter: command/ribbon to open the card view, render from core, and copy cards; document the adapter boundary
 - [ ] 13. Write README with how to run locally, how to test, how to export/import, and how to turn it into an Obsidian plugin

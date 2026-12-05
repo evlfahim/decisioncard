@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0f1115" />
+<meta name="description" content="Local-first decision card for code and releases" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <title>DecisionCard</title>
 <link rel="stylesheet" href="./src/ui/style.css" />
 </head>
 <body>
 <main id="app"></main>
 <script type="module" src="./src/ui/main.ts"></script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script>
 </body>
 </html>
