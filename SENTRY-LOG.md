@@ -1,0 +1,2 @@
+- 2026-12-05 07:31 Step 1 done: Initialized DecisionCard: npm package (type: module), TypeScript strict config, Vitest, src/core + src/ui layout, smoke test passing (npm test), typecheck clean.
+- 2026-12-05 07:45 Step 2 done: DecisionCard type + validation in src/core/card.ts (validateCard, parseExpiry, normalizeCard, isExpired/isStale); 12 unit tests passing, typecheck clean.

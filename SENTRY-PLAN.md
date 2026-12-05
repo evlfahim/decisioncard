@@ -27,7 +27,7 @@ Obsidian plugin: keep src/core pure TypeScript (model, validation, storage adapt
 
 ## Steps
 - [x] 1. Initialize the project: npm init, TypeScript, Vitest, and a src/core + src/ui layout; run npm test
-- [ ] 2. Define the DecisionCard type and validation in src/core; add unit tests for required fields and expiry parsing
+- [x] 2. Define the DecisionCard type and validation in src/core; add unit tests for required fields and expiry parsing
 - [ ] 3. Implement local storage adapter (localStorage/IndexedDB) with JSON export/import; add tests for round-trip
 - [ ] 4. Build the card list/dashboard with filters for owner, status, tag, and expiry; add a smoke test
 - [ ] 5. Add create/edit form for choice, evidence, owner, status, and expiry; verify validation errors
