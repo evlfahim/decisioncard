@@ -1,0 +1,53 @@
+import { DecisionCard, CardStatus, isExpired } from './card';
+
+export interface CardFilters {
+  owner?: string;
+  status?: CardStatus | 'all';
+  tag?: string;
+  expiry?: 'all' | 'active' | 'expired' | 'no-expiry';
+  today?: string;
+}
+
+export function filterCards(cards: DecisionCard[], filters: CardFilters): DecisionCard[] {
+  const today = filters.today ?? new Date().toISOString().slice(0, 10);
+  return cards.filter((c) => {
+    if (filters.owner && c.owner.toLowerCase() !== filters.owner.trim().toLowerCase()) return false;
+    if (filters.status && filters.status !== 'all' && c.status !== filters.status) return false;
+    if (filters.tag && !c.tags.some((t) => t.toLowerCase() === filters.tag!.trim().toLowerCase())) return false;
+    if (filters.expiry && filters.expiry !== 'all') {
+      if (filters.expiry === 'no-expiry' && c.expiresAt !== null) return false;
+      if (filters.expiry === 'expired' && !isExpired(c, today)) return false;
+      if (filters.expiry === 'active' && (c.expiresAt === null || isExpired(c, today))) return false;
+    }
+    return true;
+  });
+}
+
+export interface DashboardSummary {
+  total: number;
+  active: number;
+  expired: number;
+  noExpiry: number;
+  byOwner: Record<string, number>;
+  byStatus: Record<string, number>;
+}
+
+export function summarizeCards(cards: DecisionCard[], today: string = new Date().toISOString().slice(0, 10)): DashboardSummary {
+  const s: DashboardSummary = { total: cards.length, active: 0, expired: 0, noExpiry: 0, byOwner: {}, byStatus: {} };
+  for (const c of cards) {
+    if (c.expiresAt === null) s.noExpiry++;
+    else if (isExpired(c, today)) s.expired++;
+    else s.active++;
+    s.byOwner[c.owner] = (s.byOwner[c.owner] ?? 0) + 1;
+    s.byStatus[c.status] = (s.byStatus[c.status] ?? 0) + 1;
+  }
+  return s;
+}
+
+export function uniqueOwners(cards: DecisionCard[]): string[] {
+  return [...new Set(cards.map((c) => c.owner))].sort();
+}
+
+export function uniqueTags(cards: DecisionCard[]): string[] {
+  return [...new Set(cards.flatMap((c) => c.tags))].sort();
+}

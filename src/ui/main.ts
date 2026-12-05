@@ -1,1 +1,58 @@
-export {};
+import { LocalStorageAdapter } from '../core/storage';
+import { filterCards, summarizeCards, uniqueOwners, uniqueTags } from '../core/filter';
+import { CARD_STATUSES, isExpired, type DecisionCard } from '../core/card';
+
+const adapter = new LocalStorageAdapter(localStorage);
+const app = document.getElementById('app')!;
+
+const state = { owner: '', status: 'all', tag: '', expiry: 'all' };
+
+async function render() {
+  const cards = await adapter.list();
+  const filtered = filterCards(cards, { owner: state.owner || undefined, status: state.status as any, tag: state.tag || undefined, expiry: state.expiry as any });
+  const summary = summarizeCards(cards);
+  const owners = uniqueOwners(cards);
+  const tags = uniqueTags(cards);
+
+  app.innerHTML = '';
+  const h = document.createElement('h1'); h.textContent = 'DecisionCard'; app.appendChild(h);
+
+  const summaryEl = document.createElement('div'); summaryEl.className = 'summary';
+  for (const [label, val] of [['Total', summary.total], ['Active', summary.active], ['Expired', summary.expired], ['No expiry', summary.noExpiry]] as const) {
+    const d = document.createElement('div'); d.className = 'stat';
+    d.innerHTML = `<b>${val}</b><span>${label}</span>`; summaryEl.appendChild(d);
+  }
+  app.appendChild(summaryEl);
+
+  const filters = document.createElement('div'); filters.className = 'filters';
+  const mkSelect = (label: string, options: string[], value: string, key: keyof typeof state) => {
+    const wrap = document.createElement('label'); wrap.textContent = label + ' ';
+    const sel = document.createElement('select');
+    for (const o of ['all', ...options]) { const opt = document.createElement('option'); opt.value = o; opt.textContent = o; if (o === value) opt.selected = true; sel.appendChild(opt); }
+    sel.addEventListener('change', () => { (state as any)[key] = sel.value; render(); });
+    wrap.appendChild(sel); return wrap;
+  };
+  filters.appendChild(mkSelect('Owner', owners, state.owner || 'all', 'owner'));
+  filters.appendChild(mkSelect('Status', [...CARD_STATUSES], state.status, 'status'));
+  filters.appendChild(mkSelect('Tag', tags, state.tag || 'all', 'tag'));
+  filters.appendChild(mkSelect('Expiry', ['active', 'expired', 'no-expiry'], state.expiry, 'expiry'));
+  app.appendChild(filters);
+
+  for (const c of filtered) app.appendChild(renderCard(c));
+}
+
+function renderCard(c: DecisionCard): HTMLElement {
+  const el = document.createElement('article');
+  el.className = 'card' + (isExpired(c) ? ' expired' : '');
+  const title = document.createElement('h2'); title.textContent = c.title; el.appendChild(title);
+  const choice = document.createElement('p'); choice.textContent = 'Choice: ' + c.choice; el.appendChild(choice);
+  const meta = document.createElement('div'); meta.className = 'meta';
+  meta.textContent = `${c.owner} · ${c.status} · created ${c.createdAt}${c.expiresAt ? ' · expires ' + c.expiresAt : ''}`;
+  el.appendChild(meta);
+  const tags = document.createElement('div');
+  for (const t of c.tags) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tags.appendChild(s); }
+  el.appendChild(tags);
+  return el;
+}
+
+render();
