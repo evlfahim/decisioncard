@@ -26,7 +26,7 @@ TypeScript + Node for core logic and tests; plain web/PWA UI (no paid services);
 Obsidian plugin: keep src/core pure TypeScript (model, validation, storage adapter, copy formatter) with no DOM/Obsidian imports; add an Obsidian adapter that registers a ribbon/command and renders cards from the same core; ship core as a local package or bundled plugin module
 
 ## Steps
-- [ ] 1. Initialize the project: npm init, TypeScript, Vitest, and a src/core + src/ui layout; run npm test
+- [x] 1. Initialize the project: npm init, TypeScript, Vitest, and a src/core + src/ui layout; run npm test
 - [ ] 2. Define the DecisionCard type and validation in src/core; add unit tests for required fields and expiry parsing
 - [ ] 3. Implement local storage adapter (localStorage/IndexedDB) with JSON export/import; add tests for round-trip
 - [ ] 4. Build the card list/dashboard with filters for owner, status, tag, and expiry; add a smoke test
