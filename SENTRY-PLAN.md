@@ -38,4 +38,4 @@ Obsidian plugin: keep src/core pure TypeScript (model, validation, storage adapt
 - [x] 10. Make the UI offline-first and responsive; verify the app loads from a local build
 - [x] 11. Split UI from core: ensure src/core has no DOM or Obsidian imports; add an import-boundary test
 - [x] 12. Write the Obsidian plugin adapter: command/ribbon to open the card view, render from core, and copy cards; document the adapter boundary
-- [ ] 13. Write README with how to run locally, how to test, how to export/import, and how to turn it into an Obsidian plugin
+- [x] 13. Write README with how to run locally, how to test, how to export/import, and how to turn it into an Obsidian plugin
