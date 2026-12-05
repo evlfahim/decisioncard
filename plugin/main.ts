@@ -91,6 +91,12 @@ export class DecisionCardView extends ItemView {
     copyMd.addEventListener('click', () => this.copy(formatCardMarkdown(card), copyMd));
     const copyTxt = actions.createEl('button', { text: 'Copy TXT' });
     copyTxt.addEventListener('click', () => this.copy(formatCardPlain(card), copyTxt));
+    const del = actions.createEl('button', { text: 'Delete', cls: 'decisioncard-delete' });
+    del.addEventListener('click', async () => {
+      if (!confirm(`Delete card "${card.title}"?`)) return;
+      await this.plugin().adapter.remove(card.id);
+      await this.render();
+    });
 
     return el;
   }

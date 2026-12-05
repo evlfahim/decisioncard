@@ -138,6 +138,14 @@ function renderCard(c: DecisionCard): HTMLElement {
   const copyPlain = document.createElement('button'); copyPlain.className = 'copy-btn'; copyPlain.textContent = 'Copy TXT';
   copyPlain.addEventListener('click', () => copyText(formatCardPlain(c), copyPlain, 'Copy TXT'));
   el.appendChild(copyPlain);
+  const del = document.createElement('button'); del.className = 'delete-btn'; del.textContent = 'Delete';
+  del.addEventListener('click', async () => {
+    if (!window.confirm(`Delete card "${c.title}"?`)) return;
+    await adapter.remove(c.id);
+    if (state.editingId === c.id) state.editingId = null;
+    render();
+  });
+  el.appendChild(del);
   return el;
 }
 

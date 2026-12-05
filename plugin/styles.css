@@ -10,3 +10,5 @@
 .decisioncard-meta { margin: 2px 0; font-size: 0.8rem; color: var(--text-muted); }
 .decisioncard-tags { margin: 4px 0; font-size: 0.75rem; color: var(--text-accent); }
 .decisioncard-actions { display: flex; gap: 6px; margin-top: 8px; }
+.decisioncard-actions button.decisioncard-delete { background: transparent; border: 1px solid var(--background-modifier-border); color: var(--text-muted); margin-left: 0.4rem; }
+.decisioncard-actions button.decisioncard-delete:hover { color: var(--text-error); border-color: var(--text-error); }
