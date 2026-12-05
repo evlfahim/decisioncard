@@ -1,0 +1,12 @@
+.decisioncard-view { padding: 12px; }
+.decisioncard-header { display: flex; align-items: center; justify-content: space-between; }
+.decisioncard-header h2 { margin: 0; font-size: 1.25rem; }
+.decisioncard-stats { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
+.decisioncard-stats span { background: var(--background-secondary); padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; }
+.decisioncard-card { border: 1px solid var(--background-modifier-border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.decisioncard-card.decisioncard-stale { border-color: var(--text-warning); background: var(--background-modifier-error); }
+.decisioncard-card h3 { margin: 0 0 6px; font-size: 1rem; }
+.decisioncard-choice { margin: 4px 0; font-weight: 600; }
+.decisioncard-meta { margin: 2px 0; font-size: 0.8rem; color: var(--text-muted); }
+.decisioncard-tags { margin: 4px 0; font-size: 0.75rem; color: var(--text-accent); }
+.decisioncard-actions { display: flex; gap: 6px; margin-top: 8px; }

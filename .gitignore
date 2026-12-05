@@ -30,3 +30,7 @@ __pycache__/
 !.env.example
 .DS_Store
 dist-ui/
+
+# Obsidian plugin build output
+plugin/main.js
+plugin/main.js.map

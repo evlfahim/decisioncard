@@ -1,0 +1,8 @@
+{
+  "id": "decisioncard",
+  "name": "DecisionCard",
+  "version": "1.0.0",
+  "description": "Local-first decision cards: choice, evidence, owner, expiry — one-click copy.",
+  "author": "DecisionCard",
+  "isDesktopOnly": false
+}

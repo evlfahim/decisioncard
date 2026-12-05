@@ -9,13 +9,17 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "build:ui": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:plugin": "node plugin/build.mjs",
+    "typecheck:plugin": "tsc -p plugin/tsconfig.json"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
