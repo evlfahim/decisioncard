@@ -22,3 +22,4 @@
 - 2026-12-05 07:55 Step 17 done: Documented vite preview lock behavior in README.md (lock error message, --bypass-lock workaround via npx and npm run preview -- --bypass-lock, port fallback). Verified both the lock error and the --bypass-lock path by running vite preview.
 - 2026-12-05 07:55 Reviewer: 8/10. A complete, well-documented local-first app with pure-core architecture, Obsidian adapter, and broad test coverage across core, UI, and plugin boundaries, though no live verification of the built app or plugin install is possible from the plan alone.
 - 2026-12-05 07:56 Demo: the app didn't start for screenshots.
+- 2026-12-05 07:56 Writer: Rewrote README.md (one-line pitch, comparison table vs ADRs/notes/release notes, features, install/run, tests, export/import, Obsidian plugin section, preview-lock note) and added CHANGELOG.md (0.1.0). No screenshots exist in docs/screenshots/ (empty), so no image references were added. No code changed.
