@@ -31,7 +31,7 @@ Obsidian plugin: keep src/core pure TypeScript (model, validation, storage adapt
 - [x] 3. Implement local storage adapter (localStorage/IndexedDB) with JSON export/import; add tests for round-trip
 - [x] 4. Build the card list/dashboard with filters for owner, status, tag, and expiry; add a smoke test
 - [x] 5. Add create/edit form for choice, evidence, owner, status, and expiry; verify validation errors
-- [ ] 6. Implement one-click copy formatter (Markdown and plain text); add tests for output shape
+- [x] 6. Implement one-click copy formatter (Markdown and plain text); add tests for output shape
 - [ ] 7. Add stale/overdue highlighting and a summary count; verify with fixture cards
 - [ ] 8. Add search across title, rationale, evidence, and owner; verify with fixture data
 - [ ] 9. Add JSON import/export and a sample seed dataset; verify export/import round-trip

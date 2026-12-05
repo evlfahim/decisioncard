@@ -23,3 +23,4 @@ h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
 .form-actions { display: flex; gap: 0.5rem; }
 .form-actions button { background: #2a6df4; color: #fff; border: none; border-radius: 6px; padding: 0.45rem 1rem; cursor: pointer; }
 .form-actions button[type=button] { background: #262b36; color: #e8e8ea; border: 1px solid #2a2e38; }
+.copy-btn { margin-left: 0.4rem; }

@@ -1,12 +1,24 @@
 import { LocalStorageAdapter } from '../core/storage';
 import { filterCards, summarizeCards, uniqueOwners, uniqueTags } from '../core/filter';
 import { CARD_STATUSES, isExpired, type DecisionCard } from '../core/card';
+import { formatCardMarkdown, formatCardPlain } from '../core/copy';
 import { buildForm } from './form';
 
 const adapter = new LocalStorageAdapter(localStorage);
 const app = document.getElementById('app')!;
 
 const state = { owner: '', status: 'all', tag: '', expiry: 'all', editingId: null as string | null };
+
+async function copyText(text: string, btn: HTMLButtonElement, label: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  btn.textContent = 'Copied!';
+  setTimeout(() => { btn.textContent = label; }, 1500);
+}
 
 async function render() {
   const cards = await adapter.list();
@@ -75,6 +87,12 @@ function renderCard(c: DecisionCard): HTMLElement {
   const edit = document.createElement('button'); edit.className = 'edit-btn'; edit.textContent = 'Edit';
   edit.addEventListener('click', () => { state.editingId = c.id; render(); });
   el.appendChild(edit);
+  const copyMd = document.createElement('button'); copyMd.className = 'copy-btn'; copyMd.textContent = 'Copy MD';
+  copyMd.addEventListener('click', () => copyText(formatCardMarkdown(c), copyMd, 'Copy MD'));
+  el.appendChild(copyMd);
+  const copyPlain = document.createElement('button'); copyPlain.className = 'copy-btn'; copyPlain.textContent = 'Copy TXT';
+  copyPlain.addEventListener('click', () => copyText(formatCardPlain(c), copyPlain, 'Copy TXT'));
+  el.appendChild(copyPlain);
   return el;
 }
 
