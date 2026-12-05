@@ -39,3 +39,7 @@ Obsidian plugin: keep src/core pure TypeScript (model, validation, storage adapt
 - [x] 11. Split UI from core: ensure src/core has no DOM or Obsidian imports; add an import-boundary test
 - [x] 12. Write the Obsidian plugin adapter: command/ribbon to open the card view, render from core, and copy cards; document the adapter boundary
 - [x] 13. Write README with how to run locally, how to test, how to export/import, and how to turn it into an Obsidian plugin
+- [ ] 14. Add keyboard shortcuts (n for new, / for search, Escape to cancel) in src/ui/main.ts
+- [ ] 15. Add a delete/remove control for cards in the web UI and Obsidian view
+- [ ] 16. Replace the placeholder smoke test with a real DOM render test (jsdom/happy-dom) and cover the form/search re-render path
+- [ ] 17. Document the vite preview lock behavior or use --bypass-lock in the README
