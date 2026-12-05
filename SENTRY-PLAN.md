@@ -41,5 +41,5 @@ Obsidian plugin: keep src/core pure TypeScript (model, validation, storage adapt
 - [x] 13. Write README with how to run locally, how to test, how to export/import, and how to turn it into an Obsidian plugin
 - [x] 14. Add keyboard shortcuts (n for new, / for search, Escape to cancel) in src/ui/main.ts
 - [x] 15. Add a delete/remove control for cards in the web UI and Obsidian view
-- [ ] 16. Replace the placeholder smoke test with a real DOM render test (jsdom/happy-dom) and cover the form/search re-render path
+- [x] 16. Replace the placeholder smoke test with a real DOM render test (jsdom/happy-dom) and cover the form/search re-render path
 - [ ] 17. Document the vite preview lock behavior or use --bypass-lock in the README
